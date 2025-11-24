@@ -1,0 +1,200 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f4f4f9;
+}
+
+.game-container {
+    text-align: center;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #333;
+}
+
+.stats {
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #555;
+}
+
+.game-board {
+    display: grid;
+    /* This will create a grid of 4 columns, adjust as needed */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 10px;
+    width: 500px; /* Adjust based on the number of cards */
+    margin: 0 auto;
+}
+
+.card {
+    height: 100px;
+    perspective: 1000px; /* For 3D flip effect */
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+/* Default state: back of the card is showing */
+.card-inner.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5em;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.card-back {
+    background-color: #4CAF50; /* Green back for kids */
+    color: white;
+}
+
+.card-front {
+    background-color: #f1f1f1;
+    color: #333;
+    transform: rotateY(180deg); /* Flip the front face */
+}
+
+.card.matched .card-front {
+    background-color: #aed581; /* Lighter green for matched cards */
+}
+
+/* Styling for English cards (front face) */
+.card.english .card-front {
+    color: #007bff; /* Blue text */
+    /* You could also add a background color here */
+}
+
+/* Styling for Chinese cards (front face) */
+.card.chinese .card-front {
+    color: #dc3545; /* Red text */
+    font-size: 1.8em; /* Slightly larger font for characters */
+}
+
+/* Ensure the card board adapts to the new number of items */
+.game-board {
+    /* Keep the grid setting dynamic, as set in script.js */
+    gap: 10px;
+    width: 600px; /* You might need a slightly wider board now */
+    margin: 0 auto;
+}
+
+/* --- Vocabulary Management Styling --- */
+.word-management-container {
+    margin-top: 40px;
+    padding: 20px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    background-color: #f0f8ff; /* Light blue background */
+}
+
+.word-management-container h2 {
+    color: #333;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.add-word-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#en-input, #zh-input {
+    padding: 8px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    flex-grow: 1;
+}
+
+#add-word-button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#add-word-button:hover {
+    background-color: #1e7e34;
+}
+
+#download-db-button {
+    background-color: #ffc107;
+    color: #333;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+#download-db-button:hover {
+    background-color: #e0a800;
+}
+
+.word-count, .hint {
+    font-size: 0.9em;
+    color: #555;
+    margin-top: 5px;
+}
+
+
+.difficulty-control {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+#difficulty {
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 0.9em;
+}
+#reset-button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 1em;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+#reset-button:hover {
+    background-color: #0056b3;
+}

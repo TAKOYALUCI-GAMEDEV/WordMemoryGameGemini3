@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+		<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+		<script type="text/javascript" src="app.js"></script>
+		<link rel="stylesheet" href="app.css" type="text/css" />
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Word Memory Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="game-container">
+    <div class="difficulty-control">
+        <label for="difficulty">Select Difficulty:</label>
+        <select id="difficulty">
+            <option value="8">Easy (8 Cards)</option>
+            <option value="12" selected>Medium (12 Cards)</option>
+            <option value="16">Hard (16 Cards)</option>
+        </select>
+        </div>
+        <h1>Word Match Game!</h1>
+        <div class="stats">
+            <span id="moves">Moves: 0</span>
+        </div>
+        <div class="game-board" id="game-board">
+            </div>
+        <button id="reset-button">New Game</button>
+    </div>
+    
+    <div class="word-management-container">
+        <h2>📚 Vocabulary Management</h2>
+        
+        <div class="add-word-form">
+            <input type="text" id="en-input" placeholder="English Word (e.g., FIRE)">
+            <input type="text" id="zh-input" placeholder="Chinese Word (e.g., 火)">
+            <button id="add-word-button">Add Word to Vocabulary</button>
+        </div>
+
+        <p class="word-count" id="word-count-display"></p>
+        
+        <button id="download-db-button">⬇️ Download Updated script.js</button>
+        <p class="hint">Click to save your new words. Then, replace the old script.js file!</p>
+    </div>
+
+    </div> <script src="vocabulary.js"></script> 
+    <script src="script.js"></script>
+</body>
+</html>
